@@ -1,11 +1,13 @@
 # Double Pendulum – Chaos Analysis
 
-**Author:** Fadi Ayoub
+> **A corrected version of this analysis** (RK4 integration, Lyapunov exponents and a new analysis of the films) is at [double-pendulum-chaos-2](https://github.com/fadiay08/double-pendulum-chaos-2). Some conclusions below changed there.
+
+**Authors:** Fadi Ayoub, with Nahed Mansour (Ma'alah program project)
 **Project:** Numerical simulation and physical experimentation investigating when a double pendulum's motion transitions from stable to chaotic behavior, as a function of its initial angles.
 
 ## Overview
 
-A double pendulum — two rods and masses connected in series — is a classic nonlinear, chaotic system: tiny changes in initial angle can produce completely different long-term motion. This project asks: **at what initial angles does that chaotic behavior actually kick in?**
+A double pendulum (two rods and masses connected in series) is a classic nonlinear, chaotic system: tiny changes in initial angle can produce completely different long-term motion. This project asks: **at what initial angles does that chaotic behavior actually kick in?**
 
 The equations of motion were derived from scratch using the Euler–Lagrange method (full derivation in the write-up), solved numerically with the Euler method, and checked against a real physical double pendulum tracked on video.
 
@@ -45,12 +47,12 @@ python code/experiment_comparison.py    # regenerates the 9 experiment compariso
 
 Both scripts were verified to run standalone, top to bottom, with no Colab dependencies.
 
-**Note on `experiment_comparison.py`:** the version originally exported from Colab was missing a variable-unpacking step before its first plot — it only worked in Colab because those variables happened to be left over in memory from a later cell that had been run out of order during interactive development. That's fixed here (see the comment marked `NOTE` near the top of the first block) so the script now runs correctly as a linear script.
+**Note on `experiment_comparison.py`:** the version originally exported from Colab was missing a variable-unpacking step before its first plot. It only worked in Colab because those variables happened to be left over in memory from a later cell that had been run out of order during interactive development. That's fixed here (see the comment marked `NOTE` near the top of the first block) so the script now runs correctly as a linear script.
 
 ## Method summary
 
 - **Simulation:** for each of 30 initial-angle pairs, two nearly identical runs (initial angles differing by 0.1°) are simulated with the Euler method. If the two trajectories' tip positions diverge by more than 0.1 m, that's logged as the onset of chaos.
-- **Physical experiment:** a real double pendulum (L₁ = 24 cm, L₂ = 20 cm) was built, released from 9 different angle combinations, and filmed from two angles. Motion was digitized with Tracker software; the two camera views (A/B) are plotted together as a consistency check.
+- **Physical experiment:** a real double pendulum (L₁ = 24 cm, L₂ = 20 cm), borrowed from the Weizmann Institute, was released from 9 different angle combinations and filmed from two angles. Motion was digitized with Tracker software; the two camera views (A/B) are plotted together as a consistency check.
 - Full derivation of the equations of motion, the complete results discussion, and conclusions are in `docs/double_pendulum_english.docx`.
 
 ## Key results
@@ -60,7 +62,7 @@ Both scripts were verified to run standalone, top to bottom, with no Colab depen
 | θ₁ ≤ 75°, any θ₂ | Stable |
 | θ₁ ≥ 90° | Chaotic almost always, even for small θ₂ |
 | θ₁ = θ₂ (symmetric) | More stable than asymmetric pairs with the same sum |
-| θ₁ + θ₂ = constant | Not a reliable predictor by itself — e.g. (60°,90°) stable, (30°,120°) chaotic |
+| θ₁ + θ₂ = constant | Not a reliable predictor by itself, e.g. (60°,90°) stable, (30°,120°) chaotic |
 
 See `docs/double_pendulum_english.docx` for the full results and discussion, including the physical-experiment findings, which matched the simulation.
 
